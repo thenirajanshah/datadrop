@@ -48,7 +48,7 @@ def process(message):
         raw = s3.get_object(Bucket=BUCKET, Key=key)["Body"].read()
         set_status(job_id, "DONE", result=json.dumps(analyze(raw)))
         print(f"Job {job_id} done")
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         set_status(job_id, "FAILED", error=str(e))
         print(f"Job {job_id} failed: {e}")
 
