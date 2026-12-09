@@ -13,8 +13,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: hashicorp/setup-terraform@v3
       - run: pip install ruff pytest httpx
       - run: ruff check .
+      - run: terraform fmt -check
+        working-directory: terraform
+      - run: docker compose up -d --wait floci
+      - run: terraform init
+        working-directory: terraform
+      - run: terraform apply -auto-approve
+        working-directory: terraform
       - run: docker compose up --build -d
       - run: pytest tests/ -v
       - if: failure()
